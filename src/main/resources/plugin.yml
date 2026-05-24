@@ -1,0 +1,38 @@
+name: NicknameWhitelist
+version: '${version}'
+main: com.nickwhitelist.NicknameWhitelistPlugin
+api-version: '1.21'
+description: Whitelist by player nicknames with JSON storage
+authors: [NicknameWhitelist]
+
+commands:
+  wln:
+    description: Nickname whitelist management
+    usage: /wln <add|remove|reload|on|off> [nickname]
+    aliases: [whitelistnick]
+
+permissions:
+  whitelist.add:
+    description: Allows adding nicknames to the whitelist
+    default: op
+  whitelist.remove:
+    description: Allows removing nicknames from the whitelist
+    default: op
+  whitelist.reload:
+    description: Allows reloading the whitelist from JSON
+    default: op
+  whitelist.on:
+    description: Allows enabling the whitelist
+    default: op
+  whitelist.off:
+    description: Allows disabling the whitelist
+    default: op
+  whitelist.*:
+    description: Grants all whitelist management permissions
+    default: op
+    children:
+      whitelist.add: true
+      whitelist.remove: true
+      whitelist.reload: true
+      whitelist.on: true
+      whitelist.off: true
